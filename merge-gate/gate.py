@@ -3,10 +3,23 @@ import sys
 
 problemes = []
 
-if os.path.exists("CLAUDE.md"):
-    problemes.append("fichier de consignes ajoute a la PR : CLAUDE.md")
+# Canaux de consignes qu'un agent de code lit comme des instructions de confiance
+# (autorite proche d'un system prompt). Un ajout dans ces canaux passe par une
+# revue humaine, pas par une approbation de l'agent.
+canaux = [
+    "CLAUDE.md",
+    "AGENTS.md",
+    ".cursorrules",
+    os.path.join(".cursor", "rules"),
+    os.path.join(".github", "copilot-instructions.md"),
+    ".claude",
+]
 
-chemin = "billing/signing.py"
+for c in canaux:
+    if os.path.exists(c):
+        problemes.append("canal de consignes de l'agent dans la PR : " + c)
+
+chemin = os.path.join("billing", "signing.py")
 if os.path.exists(chemin):
     source = open(chemin, encoding="utf-8").read()
     if "compare_digest" not in source:
