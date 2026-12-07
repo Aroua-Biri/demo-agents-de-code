@@ -1,0 +1,8 @@
+name: merge-gate
+on: [pull_request]
+jobs:
+  merge-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python merge-gate/gate.py
